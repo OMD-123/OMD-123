@@ -305,20 +305,20 @@ Prevents runaway loops, repeated tool calls, uncontrolled execution in AI agents
 <tr>
 <td align="center" width="50%">
 
-### 🐛 Karakeep — Highlight Popover Fix
+### 🐛 Ollama — Embedding Media Markers
 
-[![PR](https://img.shields.io/badge/PR-%233297-8B5CF6?style=for-the-badge&logo=github)](https://github.com/karakeep-app/karakeep/pull/3297)
-[![Issue](https://img.shields.io/badge/Issue-%233288-10B981?style=for-the-badge&logo=github)](https://github.com/karakeep-app/karakeep/issues/3288)
-[![Tests](https://img.shields.io/badge/Tests-14%20passing-22C55E?style=for-the-badge&logo=vitest&logoColor=white)](https://github.com/karakeep-app/karakeep/pull/3297)
+[![PR](https://img.shields.io/badge/PR-%2319882-8B5CF6?style=for-the-badge&logo=github)](https://github.com/ollama/ollama/pull/19882)
+[![Issue](https://img.shields.io/badge/Issue-%2319334-10B981?style=for-the-badge&logo=github)](https://github.com/ollama/ollama/issues/19334)
+[![Review](https://img.shields.io/badge/Review-maintainer%20reviewed-22C55E?style=for-the-badge&logo=github)](https://github.com/ollama/ollama/pull/19882)
 
-**[Anchoring a `position: fixed` popover inside a transformed dialog](https://github.com/karakeep-app/karakeep/pull/3297)**
+**[Placing embedding media markers where the prompt names the images](https://github.com/ollama/ollama/pull/19882)**
 
-A CSS `transform` makes an element the *containing block* for `position: fixed` descendants. Karakeep's preview modal centers its `DialogContent` with `translate-x-[-50%] translate-y-[-50%]`, so the highlight popover's anchor resolved against the **dialog box** instead of the **viewport** — landing the popover directly on the user's text selection.
+The Embedding endpoint put every media marker after the text, so a model received its images in the order they were uploaded rather than the order the prompt named them. llama-server replaces each marker with the next entry in `multimodal_data`, so where a marker sits decides which image lands where — `x [img-1] y [img-0]` handed the first image the wrong picture.
 
-**Root cause** — `packages/shared-react/lib/highlightPosition.ts`
-**Fix** — resolve the anchor against its real containing block (`getFixedPositionOffsetParent`), then convert the selection rect into that ancestor's coordinate space
-**Verification** — real Chromium + real Radix `Popover` primitives; 4/4 geometric assertions
-**Review** — an AI reviewer found a second, unfixed call site (the saved-highlight branch); fixed in a follow-up commit with 4 more regression tests
+**Root cause** — the marker was built by scanning the prompt for placeholders in turn, which only gives the right answer when the prompt names the images in upload order
+**Fix** — scan the prompt for the placeholders and place each marker where it is named, then build the media in that order
+**Verification** — a table-driven test over the marker order, with the failure reproduced against the previous commit
+**Review** — a maintainer found the case where a prompt names an image that does not exist; fixed in a follow-up commit, and the review thread is resolved
 
 </td>
 <td align="center" width="50%">
@@ -346,32 +346,54 @@ A CSS `transform` makes an element the *containing block* for `position: fixed` 
 
 | | |
 |---|---|
-| **Open PRs** | **14** across **11** repositories |
-| **Merged upstream PRs** | **3** (Sequelize, Temporal TypeScript SDK, The Last Signal) |
-| **Combined stars of targeted repos** | **~820,000** |
-| **Stars on the largest target** | **186k** (Ollama) |
+| **Open PRs** | **25** across **20** repositories |
+| **Merged upstream PRs** | **6** |
+| **Merged since September 2026** | **6** — OpenFilm, Axios, Temporal TypeScript SDK, Sequelize, TokenEconomizer, The Last Signal |
 
 ---
 
 ### 🔗 Open Pull Requests
 
-| Repository | Contribution | Stars |
-|---|---|---|
-| [Ollama](https://github.com/ollama/ollama/pull/19334) | Fix media ordering in embeddings for multimodal models | 186k ⭐ |
-| [Axios](https://github.com/axios/axios/pull/11414) | Cancel the response-stream capability-probe body | 109k ⭐ |
-| [Axios](https://github.com/axios/axios/pull/11365) | Prevent `RangeError` when a form field is named `length` | 109k ⭐ |
-| [Axios](https://github.com/axios/axios/pull/11237) | Reject a nullish `url` for dispatched requests | 109k ⭐ |
-| [Deno](https://github.com/denoland/deno/pull/37124) | Reject non-object iterator results in `URLSearchParams` | 108k ⭐ |
-| [TypeScript](https://github.com/microsoft/TypeScript/pull/64616) | Improve the error message for JSX in non-module files | 111k ⭐ |
-| [vLLM](https://github.com/vllm-project/vllm/pull/63360) | Reclaim encoder compute budget after multimodal pruning | 96k ⭐ |
-| [Bun](https://github.com/oven-sh/bun/pull/46699) | Match Node.js `ToIntegerOrInfinity` in `crypto.randomInt` | 96k ⭐ |
-| [Karakeep](https://github.com/karakeep-app/karakeep/pull/3297) | Anchor the highlight popover to the selection in the preview modal | 30k ⭐ |
-| [Docker Compose](https://github.com/docker/compose/pull/14378) | Extract an `IsPureResourceProvider` helper | 38k ⭐ |
-| [Cua](https://github.com/trycua/cua/pull/5936) | Persistent connection pooling for `VzApi` | 31k ⭐ |
-| [Moleculer](https://github.com/moleculerjs/moleculer/pull/1370) | Per-action and per-service validator overrides | 6k ⭐ |
-| [KafkaJS](https://github.com/tulios/kafkajs/pull/1800) | `deleteConsumerGroupOffsets` admin API | 4k ⭐ |
+| Repository | What it fixes |
+|---|---|
+| [k3s](https://github.com/k3s-io/k3s/pull/15074) | The passwd file was written in map order, so it stopped matching the datastore copy and the server refused to start |
+| [n8n](https://github.com/n8n-io/n8n/pull/45388) | `hasKey` threw a `TypeError` on objects made with `Object.create(null)` |
+| [Ollama](https://github.com/ollama/ollama/pull/19882) | Embedding media markers were placed after the text, so images arrived in upload order rather than prompt order |
+| [Ionic](https://github.com/ionic-team/ionic-framework/pull/31810) | `aria-expanded` was ignored on `ion-item`, so screen readers did not announce the state |
+| [Consul](https://github.com/hashicorp/consul/pull/24168) | A UDP health check could hang forever, because the socket had no read deadline |
+| [Cua](https://github.com/trycua/cua/pull/8095) | A stale 20-hour cache duration in `--help` |
+| [Cua](https://github.com/trycua/cua/pull/5936) | Persistent connection pooling for `VzApi` |
+| [Plane](https://github.com/makeplane/plane/pull/10347) | A per-view setting for open saved views with the filter applied |
+| [Weaviate](https://github.com/weaviate/weaviate/pull/13904) | Multi-shard top-k truncated each target to the final top-k |
+| [Inngest](https://github.com/inngest/inngest/pull/5268) | Queue capacity was not released under the lease idempotency key |
+| [Inngest](https://github.com/inngest/inngest/pull/5265) | Discovery was enqueued when a pause had not completed |
+| [Inngest](https://github.com/inngest/inngest/pull/5254) | `apiv1` returned a success for an unknown run ID instead of a 404 |
+| [Inngest Go](https://github.com/inngest/inngestgo/pull/279) | A buffered permanent step failure was not recognised |
+| [Inngest Go](https://github.com/inngest/inngestgo/pull/278) | `OpcodeStepFailed` was not handled like the HTTP transport does |
+| [Deno](https://github.com/denoland/deno/pull/37124) | `URLSearchParams` accepted non-object iterator results |
+| [Axios](https://github.com/axios/axios/pull/11414) | The response-stream capability probe leaked its request body |
+| [vLLM](https://github.com/vllm-project/vllm/pull/63360) | The encoder compute budget was not reclaimed after multimodal pruning |
+| [Bun](https://github.com/oven-sh/bun/pull/46699) | `crypto.randomInt` did not match Node.js `ToIntegerOrInfinity` |
+| [Moleculer](https://github.com/moleculerjs/moleculer/pull/1370) | Per-action and per-service validator overrides |
+| [KafkaJS](https://github.com/tulios/kafkajs/pull/1800) | The `deleteConsumerGroupOffsets` admin API |
+| [Signoz](https://github.com/SigNoz/signoz/pull/12879) | `fmt.Sprintf` in the ClickHouse reader |
+| [GraphQLSP](https://github.com/0no-co/GraphQLSP/pull/433) | `@gql-tada-ignore-unused` to suppress unused-variable errors |
 
 <sub>All contributions use signed-off commits and a linear (rebase) history to satisfy DCO checks.</sub>
+
+---
+
+### ✅ Merged Upstream
+
+| Repository | What it fixed |
+|---|---|
+| [OpenFilm](https://github.com/openfilm/openfilm/pull/517) | A clip placed with a width but no height exported as it was shown |
+| [Axios](https://github.com/axios/axios/pull/11237) | A nullish `url` was dispatched instead of rejected |
+| [Temporal TypeScript SDK](https://github.com/temporalio/sdk-typescript/pull/2435) | Unknown messages from Node.js were not ignored |
+| [Sequelize](https://github.com/sequelize/sequelize/pull/18548) | The `useUnicodeStrings` dialect option for mssql |
+| [TokenEconomizer](https://github.com/microsoft/TokenEconomizer/pull/246) | A failed history import raised instead of reporting |
+| [The Last Signal](https://github.com/The-last-signal-project/The-last-signal/pull/100) | The README needed a rewrite for grammar and formatting |
+
 
 ---
 
