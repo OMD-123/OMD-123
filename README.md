@@ -53,8 +53,8 @@ Published on npm:
 ### AI agents and LLM tools
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="banner/gate-dark.svg">
-  <img src="banner/gate-light.svg" width="100%" alt="Dots flow in from the left out of line. A gate stops the bad ones, and the rest leave in order.">
+  <source media="(prefers-color-scheme: dark)" srcset="banner/agent-dark.svg">
+  <img src="banner/agent-light.svg" width="100%" alt="A cartoon in dots. A robot fills in a web page. A dangerous button refuses it, so it presses the safe one, and each step is ticked off in a log.">
 </picture>
 
 | Project | What it does | Built with |

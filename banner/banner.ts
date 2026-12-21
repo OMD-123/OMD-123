@@ -2,13 +2,11 @@
 //
 //   npx tsx banner/banner.ts
 //
-// Every frame is a set of dots on a character grid, in a few sizes (. • ●). The frames are shown
-// in turn with CSS, so it plays on GitHub with no script, GIF or outside service.
-//
 // land.txt is a map of the land, one row per 2 degrees of latitude and one bit per 2 degrees of
 // longitude. It was made from world-atlas, which is Natural Earth data (public domain).
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
+import { Dots, film } from "./dots.ts";
 import { FONT } from "./font.ts";
 
 const COLS = 160;
@@ -34,9 +32,6 @@ const CITIES: Place[] = [
 
 type Place = [latitude: number, longitude: number];
 type Vec = [x: number, y: number, z: number];
-type Size = "t" | "s" | "m" | "l" | "n";
-type Ink = "ink" | "mute" | "hot";
-
 const rad = (degrees: number) => (degrees * Math.PI) / 180;
 const deg = (radians: number) => (radians * 180) / Math.PI;
 
@@ -47,33 +42,6 @@ const land = readFileSync(new URL("land.txt", import.meta.url), "utf8")
 
 const isLand = (lat: number, lon: number) =>
   land[Math.min(89, Math.floor((90 - lat) / 2))]![Math.floor((((lon + 180) % 360) + 360) % 360 / 2)]!;
-
-/** Dots by ink and size. Neighbours in a row are drawn as one dashed line, which keeps the file small. */
-class Dots {
-  readonly #cells = new Map<string, Set<number>>();
-
-  add(x: number, y: number, ink: Ink, size: Size): void {
-    if (x < 0 || x >= COLS || y < 0 || y >= ROWS) return;
-    const key = `${ink} ${size}`;
-    if (!this.#cells.has(key)) this.#cells.set(key, new Set());
-    this.#cells.get(key)!.add(y * COLS + x);
-  }
-
-  toString(): string {
-    return [...this.#cells]
-      .map(([key, cells]) => {
-        let d = "";
-        for (const cell of [...cells].sort((a, b) => a - b)) {
-          if (cells.has(cell - 1) && cell % COLS > 0) continue;
-          let n = 1;
-          while (cells.has(cell + n) && (cell + n) % COLS > 0) n++;
-          d += `M${cell % COLS} ${Math.floor(cell / COLS)}h${n - 1 || ""}.1`;
-        }
-        return `<path class="${key}" d="${d}"/>`;
-      })
-      .join("");
-  }
-}
 
 const onSphere = ([lat, lon]: Place): Vec => [
   Math.cos(rad(lat)) * Math.sin(rad(lon)),
@@ -115,7 +83,7 @@ function flight(city: Place, t: number): Vec {
 
 /** The name, and the sea, which looks the same however far the globe has turned. */
 function still(): Dots {
-  const dots = new Dots();
+  const dots = new Dots(COLS, ROWS);
   ["OM", "DANDAGVHAL"].forEach((word, line) => {
     [...word].forEach((letter, i) => {
       FONT[letter]!.forEach((row, y) =>
@@ -132,7 +100,7 @@ function still(): Dots {
 }
 
 function frame(f: number): Dots {
-  const dots = new Dots();
+  const dots = new Dots(COLS, ROWS);
   const u = f / FRAMES;
   // One full turn per loop, slower while Nashik faces us.
   const lon = NASHIK[1] - 6 - (360 * u - 42 * Math.sin(2 * Math.PI * u));
@@ -172,34 +140,14 @@ function frame(f: number): Dots {
   return dots;
 }
 
-function svg(colors: Record<Ink, string>): string {
-  const [width, height] = [COLS * CELL, ROWS * CELL];
-  const share = (100 / FRAMES).toFixed(4);
-  const frames = Array.from(
-    { length: FRAMES },
-    (_, f) => `<g class="f" style="animation-delay:${((f - FRAMES) / FPS).toFixed(3)}s">${frame(f)}</g>`,
-  );
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="Om Dandagvhal, next to the Earth drawn in dots. It turns slowly, with Nashik marked and signals flying out from it to other cities.">
-<style>
-path{fill:none;stroke-linecap:round;stroke-dasharray:.01 .99}
-.ink{stroke:${colors.ink}}.mute{stroke:${colors.mute}}.hot{stroke:${colors.hot}}
-.t{stroke-width:.32}.s{stroke-width:.34}.m{stroke-width:.56}.l{stroke-width:.8}.n{stroke-width:.72}
-text{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:${colors.mute}}
-.f{visibility:hidden;animation:f ${(FRAMES / FPS).toFixed(3)}s step-end infinite}
-@keyframes f{0%{visibility:visible}${share}%{visibility:hidden}}
-@media (prefers-reduced-motion:reduce){.f{animation:none}.f:first-of-type{visibility:visible}}
-</style>
-<g transform="translate(${CELL / 2} ${CELL / 2}) scale(${CELL})"><g>${still()}</g><g>${frames.join("\n")}</g></g>
-<text x="48" y="262">backend and AI agent tooling</text>
-<text x="48" y="284">Nashik, India</text>
-</svg>
-`;
-}
-
-const themes: Record<string, Record<Ink, string>> = {
-  light: { ink: "#1f2a3a", mute: "#7d8794", hot: "#c2410c" },
-  dark: { ink: "#e6e3dc", mute: "#7f8996", hot: "#f0764a" },
-};
-for (const [theme, colors] of Object.entries(themes)) {
-  writeFileSync(new URL(`banner-${theme}.svg`, import.meta.url), svg(colors));
-}
+film({
+  file: "banner",
+  label:
+    "Om Dandagvhal, next to the Earth drawn in dots. It turns slowly, with Nashik marked and signals flying out from it to other cities.",
+  cell: CELL,
+  fps: FPS,
+  still: still(),
+  frames: Array.from({ length: FRAMES }, (_, f) => frame(f)),
+  extra: `<text x="48" y="262">backend and AI agent tooling</text>
+<text x="48" y="284">Nashik, India</text>`,
+});
