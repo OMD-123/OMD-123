@@ -53,8 +53,8 @@ Published on npm:
 ### AI agents and LLM tools
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="banner/agent-dark.svg">
-  <img src="banner/agent-light.svg" width="100%" alt="A cartoon in dots. A robot fills in a web page. A dangerous button refuses it, so it presses the safe one, and each step is ticked off in a log.">
+  <source media="(prefers-color-scheme: dark)" srcset="banner/loop-dark.svg">
+  <img src="banner/loop-light.svg" alt="An endless loop drawn in dots, with a light running round it.">
 </picture>
 
 | Project | What it does | Built with |
