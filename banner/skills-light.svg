@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 36" width="480" height="36" role="img" aria-label="skills">
+<style>
+path{fill:none;stroke-linecap:round}
+.a{stroke:#1f2a3a;stroke-width:.8}.b{stroke:#7d8794;stroke-width:.4}.c{stroke:#c2410c;stroke-width:.8}
+.c{animation:c 4.2s steps(39) infinite}
+@keyframes c{to{transform:translateX(78px)}}
+@media (prefers-reduced-motion:reduce){.c{animation:none}}
+</style>
+<g transform="translate(2 2) scale(4)"><path class="a" d="M1 1h0M2 1h0M3 1h0M4 1h0M0 2h0M0 3h0M1 4h0M2 4h0M3 4h0M4 5h0M4 6h0M0 7h0M1 7h0M2 7h0M3 7h0M6 1h0M10 1h0M6 2h0M9 2h0M6 3h0M8 3h0M6 4h0M7 4h0M6 5h0M8 5h0M6 6h0M9 6h0M6 7h0M10 7h0M12 1h0M13 1h0M14 1h0M13 2h0M13 3h0M13 4h0M13 5h0M13 6h0M12 7h0M13 7h0M14 7h0M16 1h0M16 2h0M16 3h0M16 4h0M16 5h0M16 6h0M16 7h0M17 7h0M18 7h0M19 7h0M20 7h0M22 1h0M22 2h0M22 3h0M22 4h0M22 5h0M22 6h0M22 7h0M23 7h0M24 7h0M25 7h0M26 7h0M29 1h0M30 1h0M31 1h0M32 1h0M28 2h0M28 3h0M29 4h0M30 4h0M31 4h0M32 5h0M32 6h0M28 7h0M29 7h0M30 7h0M31 7h0"/><path class="b" d="M36 7h0M38 7h0M40 7h0M42 7h0M44 7h0M46 7h0M48 7h0M50 7h0M52 7h0M54 7h0M56 7h0M58 7h0M60 7h0M62 7h0M64 7h0M66 7h0M68 7h0M70 7h0M72 7h0M74 7h0M76 7h0M78 7h0M80 7h0M82 7h0M84 7h0M86 7h0M88 7h0M90 7h0M92 7h0M94 7h0M96 7h0M98 7h0M100 7h0M102 7h0M104 7h0M106 7h0M108 7h0M110 7h0M112 7h0M114 7h0M116 7h0M118 7h0"/><path class="c" d="M36 7h0M38 7h0M40 7h0"/></g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 36" width="480" height="36" role="img" aria-label="projects">
+<style>
+path{fill:none;stroke-linecap:round}
+.a{stroke:#e6e3dc;stroke-width:.8}.b{stroke:#7f8996;stroke-width:.4}.c{stroke:#f0764a;stroke-width:.8}
+.c{animation:c 3.5s steps(32) infinite}
+@keyframes c{to{transform:translateX(64px)}}
+@media (prefers-reduced-motion:reduce){.c{animation:none}}
+</style>
+<g transform="translate(2 2) scale(4)"><path class="a" d="M0 1h0M1 1h0M2 1h0M3 1h0M0 2h0M4 2h0M0 3h0M4 3h0M0 4h0M1 4h0M2 4h0M3 4h0M0 5h0M0 6h0M0 7h0M6 1h0M7 1h0M8 1h0M9 1h0M6 2h0M10 2h0M6 3h0M10 3h0M6 4h0M7 4h0M8 4h0M9 4h0M6 5h0M8 5h0M6 6h0M9 6h0M6 7h0M10 7h0M13 1h0M14 1h0M15 1h0M12 2h0M16 2h0M12 3h0M16 3h0M12 4h0M16 4h0M12 5h0M16 5h0M12 6h0M16 6h0M13 7h0M14 7h0M15 7h0M20 1h0M21 1h0M22 1h0M21 2h0M21 3h0M21 4h0M21 5h0M18 6h0M21 6h0M19 7h0M20 7h0M24 1h0M25 1h0M26 1h0M27 1h0M28 1h0M24 2h0M24 3h0M24 4h0M25 4h0M26 4h0M27 4h0M24 5h0M24 6h0M24 7h0M25 7h0M26 7h0M27 7h0M28 7h0M31 1h0M32 1h0M33 1h0M30 2h0M34 2h0M30 3h0M30 4h0M30 5h0M30 6h0M34 6h0M31 7h0M32 7h0M33 7h0M36 1h0M37 1h0M38 1h0M39 1h0M40 1h0M38 2h0M38 3h0M38 4h0M38 5h0M38 6h0M38 7h0M43 1h0M44 1h0M45 1h0M46 1h0M42 2h0M42 3h0M43 4h0M44 4h0M45 4h0M46 5h0M46 6h0M42 7h0M43 7h0M44 7h0M45 7h0"/><path class="b" d="M50 7h0M52 7h0M54 7h0M56 7h0M58 7h0M60 7h0M62 7h0M64 7h0M66 7h0M68 7h0M70 7h0M72 7h0M74 7h0M76 7h0M78 7h0M80 7h0M82 7h0M84 7h0M86 7h0M88 7h0M90 7h0M92 7h0M94 7h0M96 7h0M98 7h0M100 7h0M102 7h0M104 7h0M106 7h0M108 7h0M110 7h0M112 7h0M114 7h0M116 7h0M118 7h0"/><path class="c" d="M50 7h0M52 7h0M54 7h0"/></g>
+</svg>
