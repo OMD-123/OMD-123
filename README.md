@@ -12,6 +12,7 @@ I build backend systems and tools that keep AI agents in check, mostly in TypeSc
 <br>
 
 <a name="skills"></a>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="banner/skills-dark.svg">
   <img src="banner/skills-light.svg" alt="Skills">
@@ -29,6 +30,7 @@ I build backend systems and tools that keep AI agents in check, mostly in TypeSc
 <br>
 
 <a name="packages"></a>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="banner/packages-dark.svg">
   <img src="banner/packages-light.svg" alt="Packages">
@@ -45,6 +47,7 @@ Published on npm:
 <br>
 
 <a name="projects"></a>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="banner/projects-dark.svg">
   <img src="banner/projects-light.svg" alt="Projects">
@@ -106,6 +109,7 @@ Published on npm:
 <br>
 
 <a name="contributions"></a>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="banner/contributions-dark.svg">
   <img src="banner/contributions-light.svg" alt="Contributions">
@@ -129,6 +133,7 @@ More are in review: [all my pull requests](https://github.com/search?q=author%3A
 <br>
 
 <a name="education"></a>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="banner/education-dark.svg">
   <img src="banner/education-light.svg" alt="Education">
